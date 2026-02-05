@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dn70817igmdm1"]
+
+[ext_resource type="Script" uid="uid://bk0fsk1tnafnh" path="res://GameOver/gameover.gd" id="1_4nh4k"]
+[ext_resource type="FontFile" uid="uid://dojhtwiwr21qd" path="res://Fuentes/LuchitaPayol-Tecnica.ttf" id="2_khbwt"]
+
+[node name="gameover" type="Control" unique_id=132366840]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4nh4k")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1785801032]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.6313726)
+
+[node name="Label" type="Label" parent="." unique_id=242521724]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -205.0
+offset_top = -164.0
+offset_right = 205.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.88800126, 0.0003569617, 0.029411258, 1)
+theme_override_fonts/font = ExtResource("2_khbwt")
+theme_override_font_sizes/font_size = 150
+text = "GAME OVER"
+
+[node name="Repetir" type="Button" parent="." unique_id=970756058]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 368.0
+offset_right = 520.0
+offset_bottom = 445.0
+theme_override_font_sizes/font_size = 50
+text = "Repetir"
+
+[node name="Salir" type="Button" parent="." unique_id=876163628]
+layout_mode = 0
+offset_left = 672.0
+offset_top = 368.0
+offset_right = 786.0
+offset_bottom = 445.0
+theme_override_font_sizes/font_size = 50
+text = "Salir"
+
+[connection signal="pressed" from="Repetir" to="." method="_on_repetir_pressed"]
+[connection signal="pressed" from="Salir" to="." method="_on_salir_pressed"]

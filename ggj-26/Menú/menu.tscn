@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://3pulxeqgbtyh"]
+
+[ext_resource type="Script" uid="uid://i307rl6upotp" path="res://Menú/menu.gd" id="1_2iup5"]
+[ext_resource type="FontFile" uid="uid://dojhtwiwr21qd" path="res://Fuentes/LuchitaPayol-Tecnica.ttf" id="1_fev4d"]
+[ext_resource type="Texture2D" uid="uid://dp5wranpbabcn" path="res://Menú/MANU.png" id="2_wl7yb"]
+
+[node name="menu" type="Control" unique_id=353935349]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2iup5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1438650273]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Manu" type="Sprite2D" parent="." unique_id=1261000144]
+position = Vector2(576.00006, 368)
+scale = Vector2(0.982049, 0.9033128)
+texture = ExtResource("2_wl7yb")
+
+[node name="Label" type="Label" parent="." unique_id=397666584]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.0
+offset_top = -284.0
+offset_right = 334.0
+offset_bottom = -127.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.88800126, 0.0003569617, 0.029411258, 1)
+theme_override_fonts/font = ExtResource("1_fev4d")
+theme_override_font_sizes/font_size = 100
+text = "el poder de la máscara"
+
+[node name="jugar" type="Button" parent="." unique_id=1972113596]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 192.0
+offset_right = 672.0
+offset_bottom = 312.0
+theme_override_fonts/font = ExtResource("1_fev4d")
+theme_override_font_sizes/font_size = 60
+text = "Jugar"
+
+[node name="salir" type="Button" parent="." unique_id=471488092]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 480.0
+offset_right = 674.0
+offset_bottom = 584.0
+theme_override_fonts/font = ExtResource("1_fev4d")
+theme_override_font_sizes/font_size = 40
+text = "Salir"
+
+[node name="creditos" type="Button" parent="." unique_id=648495308]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 344.0
+offset_right = 674.0
+offset_bottom = 448.0
+theme_override_fonts/font = ExtResource("1_fev4d")
+theme_override_font_sizes/font_size = 40
+text = "Créditos"
+
+[node name="creditos2" type="ColorRect" parent="." unique_id=413077532]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="titulo" type="Label" parent="creditos2" unique_id=1044377533]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_top = 56.0
+offset_right = 129.0
+offset_bottom = 161.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_fev4d")
+theme_override_font_sizes/font_size = 100
+text = "CRÉDITOS"
+
+[node name="nombres" type="Label" parent="creditos2" unique_id=359163187]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 248.0
+offset_right = 1048.0
+offset_bottom = 589.0
+theme_override_font_sizes/font_size = 35
+text = "MariSong                    Project Manager 
+Med                              Arte 2D
+Fito                               Programación y Game Design
+Catasteria                   Programación y Tech Art
+Seb_Porthoz               Música"
+
+[node name="cerrar" type="Button" parent="creditos2" unique_id=922297207]
+layout_mode = 0
+offset_left = 984.0
+offset_top = 40.0
+offset_right = 1096.0
+offset_bottom = 158.0
+theme_override_font_sizes/font_size = 80
+text = "X"
+
+[connection signal="pressed" from="jugar" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="salir" to="." method="_on_salir_pressed"]
+[connection signal="pressed" from="creditos" to="." method="_on_creditos_pressed"]
+[connection signal="pressed" from="creditos2/cerrar" to="." method="_on_cerrar_pressed"]

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dprq5eqsd3q3"]
+
+[ext_resource type="Texture2D" uid="uid://bwq6cclp6be58" path="res://Enemigos/dummy.png" id="1_6loxa"]
+[ext_resource type="Script" uid="uid://dd7d1gqalwfa8" path="res://Enemigos/enemigo.gd" id="1_73ngn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_73ngn"]
+radius = 64.49806
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8odsu"]
+radius = 120.26637
+
+[node name="enemigo" type="CharacterBody2D" unique_id=19214582 groups=["Enemigos"]]
+script = ExtResource("1_73ngn")
+vida = 20
+ataque = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=945177889]
+scale = Vector2(0.13400994, 0.13400994)
+texture = ExtResource("1_6loxa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=824337117]
+position = Vector2(16, 32)
+shape = SubResource("CircleShape2D_73ngn")
+
+[node name="combate" type="Area2D" parent="." unique_id=472757844]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="combate" unique_id=1189004133]
+position = Vector2(16, 16)
+shape = SubResource("CircleShape2D_8odsu")
+debug_color = Color(0.93133616, 2.7145743e-05, 0.655201, 0.41960785)
+
+[connection signal="body_entered" from="combate" to="." method="_on_combate_body_entered"]
+[connection signal="body_exited" from="combate" to="." method="_on_combate_body_exited"]

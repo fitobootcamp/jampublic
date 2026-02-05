@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dyvkjij1yum3t"]
+
+[ext_resource type="Script" uid="uid://h1g7ucob8srv" path="res://Jugador/jugador.gd" id="1_ug00j"]
+[ext_resource type="Texture2D" uid="uid://c5ghtfwy257gc" path="res://Jugador/jugador.png" id="2_sx3nn"]
+[ext_resource type="Texture2D" uid="uid://bhmam1wv80aqs" path="res://Jugador/jugador2.png" id="3_ur6xs"]
+[ext_resource type="Shader" uid="uid://smx3lgvwcijo" path="res://Jugador/giffer.gdshader" id="4_mpam0"]
+[ext_resource type="Texture2D" uid="uid://cftllq6l7xclt" path="res://icon.svg" id="4_ur6xs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ug00j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sx3nn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ur6xs")
+}],
+"loop": true,
+"name": &"derecha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sx3nn")
+}],
+"loop": true,
+"name": &"derechaidle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sx3nn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ur6xs")
+}],
+"loop": true,
+"name": &"izquierda",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ur6xs")
+}],
+"loop": true,
+"name": &"izquierdaidle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sx3nn"]
+radius = 35.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aor1o"]
+shader = ExtResource("4_mpam0")
+shader_parameter/target_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+shader_parameter/tolerance = 0.05
+
+[node name="jugador" type="CharacterBody2D" unique_id=1666353233]
+script = ExtResource("1_ug00j")
+vida = 20
+ataque = 5
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=526940756]
+scale = Vector2(0.09766619, 0.09766618)
+sprite_frames = SubResource("SpriteFrames_ug00j")
+animation = &"derecha"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=181954764]
+position = Vector2(0, 16)
+shape = SubResource("CircleShape2D_sx3nn")
+
+[node name="carita" type="Sprite2D" parent="." unique_id=1465957274]
+material = SubResource("ShaderMaterial_aor1o")
+position = Vector2(0, -25)
+texture = ExtResource("4_ur6xs")
